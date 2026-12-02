@@ -13,7 +13,7 @@
   <div class="wrap nav">
     <a class="wordmark" href="#top"{% if page.lang == 'zh' %}>周沁泓<span>.</span>{% else %}>Qinhong Zhou<span>.</span>{% endif %}</a>
     <nav aria-label="{% if page.lang == 'zh' %}主导航{% else %}Main navigation{% endif %}">
-      <a href="#experience">{% if page.lang == 'zh' %}经历{% else %}Experience{% endif %}</a><a href="#publications">{% if page.lang == 'zh' %}论文{% else %}Publications{% endif %}</a><a href="https://zhouqqhh.github.io/teaching/">{% if page.lang == 'zh' %}教学{% else %}Teaching{% endif %}</a>{% if page.lang == 'zh' %}<a class="language" href="/" hreflang="en" lang="en">English</a>{% else %}<a class="language" href="https://zhouqqhh.github.io/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>{% endif %}
+      <a href="#experience">{% if page.lang == 'zh' %}经历{% else %}Experience{% endif %}</a><a href="#publications">{% if page.lang == 'zh' %}论文{% else %}Publications{% endif %}</a><a href="{% if page.lang == 'zh' %}/zh/teaching/{% else %}https://zhouqqhh.github.io/teaching/{% endif %}">{% if page.lang == 'zh' %}教学{% else %}Teaching{% endif %}</a>{% if page.lang == 'zh' %}<a class="language" href="/" hreflang="en" lang="en">English</a>{% else %}<a class="language" href="https://zhouqqhh.github.io/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>{% endif %}
     </nav>
   </div>
 </header>
