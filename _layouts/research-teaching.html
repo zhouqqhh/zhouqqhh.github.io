@@ -1,0 +1,76 @@
+{% assign is_zh = false %}{% if page.lang == 'zh' %}{% assign is_zh = true %}{% endif %}
+<!doctype html>
+<html lang="{% if is_zh %}zh-Hans{% else %}en{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if is_zh %}教学 | 周沁泓{% else %}Teaching | Qinhong Zhou{% endif %}</title>
+<link rel="stylesheet" href="{{ '/assets/research-home/style.css' | relative_url }}">
+<style>
+.teaching-intro{padding:clamp(38px,7vw,76px) 0 40px}
+.teaching-intro h1{margin:9px 0 12px}
+.teaching-nav-current{color:var(--accent);font-weight:750}
+.teaching-years{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.teaching-year{display:grid;grid-template-columns:82px minmax(0,1fr);gap:20px;align-items:start}
+.teaching-year h2{font:650 14px/1.4 var(--mono);color:var(--accent);letter-spacing:.035em;margin:8px 0 0}
+.course-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.course-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 17px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.course-card h3{font:710 17px/1.38 var(--sans);letter-spacing:-.015em}
+.course-card h3 a{text-decoration:none}
+.course-card h3 a:hover{text-decoration:underline}
+.course-card p{margin-top:3px;color:var(--muted);font-size:14px;line-height:1.45}
+.course-card .arrow{flex:none;color:var(--accent)}
+.course-card a:focus-visible{outline-offset:4px}
+.teaching-section{padding-top:24px}
+@media(max-width:550px){.teaching-intro{padding-bottom:31px}.teaching-year{grid-template-columns:1fr;gap:8px}.teaching-year h2{margin:0}.course-card{padding:12px 14px}.course-card p{font-size:13px}.teaching-years{gap:23px}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">{% if is_zh %}跳到正文{% else %}Skip to content{% endif %}</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="wordmark" href="{% if is_zh %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if is_zh %}周沁泓{% else %}Qinhong Zhou{% endif %}<span>.</span></a>
+    <nav aria-label="{% if is_zh %}主导航{% else %}Main navigation{% endif %}">
+      <a href="{% if is_zh %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if is_zh %}主页{% else %}Home{% endif %}</a>
+      <a class="teaching-nav-current" href="#top" aria-current="page">{% if is_zh %}教学{% else %}Teaching{% endif %}</a>
+      {% if is_zh %}<a class="language" href="{{ '/teaching/' | relative_url }}" hreflang="en" lang="en">English</a>{% else %}<a class="language" href="{{ '/zh/teaching/' | relative_url }}" hreflang="zh-Hans" lang="zh-Hans">中文</a>{% endif %}
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="teaching-intro" aria-labelledby="teaching-title">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> {% if is_zh %}麻省大学阿默斯特分校 · CICS{% else %}UMass Amherst · CICS{% endif %}</p>
+    <h1 id="teaching-title">{% if is_zh %}教学{% else %}Teaching{% endif %}</h1>
+    <p class="lead">{% if is_zh %}助教经历{% else %}Teaching assistantships{% endif %}</p>
+  </section>
+  <section class="section teaching-section" aria-label="{% if is_zh %}按年份列出的课程{% else %}Courses by year{% endif %}">
+    {% assign courses = site.teaching | reverse %}
+    {% assign years = courses | group_by_exp: 'course', "course.date | date: '%Y'" %}
+    <ul class="teaching-years">
+    {% for year in years %}
+      <li class="teaching-year">
+        <h2>{{ year.name | escape }}</h2>
+        <ul class="course-list">
+        {% for course in year.items %}
+          {% assign role = course.type | replace: 'Assitant', 'Assistant' %}
+          {% if is_zh %}
+            {% if role contains 'Ethical and Responsible Computing' %}
+              {% assign role = '计算伦理与责任助教' %}
+            {% else %}
+              {% assign role = course.type_zh | default: role %}
+            {% endif %}
+          {% endif %}
+          <li><article class="course-card">
+            <div><h3><a href="{{ course.link | default: course.url | relative_url }}">{{ course.title | escape }}</a></h3><p>{{ role | escape }}</p></div>
+            <span class="arrow out" aria-hidden="true"></span>
+          </article></li>
+        {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer"><span>{% if is_zh %}周沁泓{% else %}Qinhong Zhou{% endif %} <span class="footer-dot" aria-hidden="true">·</span> UMass Amherst</span><a href="#top">{% if is_zh %}返回顶部{% else %}Back to top{% endif %} <span class="arrow up" aria-hidden="true"></span></a></div></footer>
+</body>
+</html>
