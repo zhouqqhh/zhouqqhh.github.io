@@ -49,7 +49,8 @@
         <h3 class="experience-label">{% if page.lang == 'zh' %}教育经历{% else %}Education{% endif %}</h3>
         <div class="roles">
           <article class="role"><div><h4><a href="https://www.cics.umass.edu/">{% if page.lang == 'zh' %}麻省大学阿默斯特分校{% else %}UMass Amherst{% endif %}</a></h4><p>{% if page.lang == 'zh' %}计算机科学博士在读 · 导师：<a href="https://people.csail.mit.edu/ganchuang/">淦创</a>{% else %}PhD in Computer Science · Advisor: <a href="https://people.csail.mit.edu/ganchuang/">Chuang Gan</a>{% endif %}</p></div></article>
-          <article class="role"><div><h4><a href="https://www.cs.tsinghua.edu.cn/csen/">{% if page.lang == 'zh' %}清华大学{% else %}Tsinghua University{% endif %}</a></h4><p>{% if page.lang == 'zh' %}本科及硕士 · 硕士导师：<a href="https://nlp.csai.tsinghua.edu.cn/~ly/">刘洋</a>{% else %}Bachelor’s and master’s degrees · Master’s advisor: <a href="https://nlp.csai.tsinghua.edu.cn/~ly/">Yang Liu</a>{% endif %}</p></div></article>
+          {% if page.lang == 'zh' %}<article class="role"><div><h4><a href="https://www.cs.tsinghua.edu.cn/csen/">清华大学 · 硕士</a></h4><p>计算机科学与技术系 · 导师：<a href="https://nlp.csai.tsinghua.edu.cn/~ly/">刘洋</a></p></div></article>
+          <article class="role"><div><h4><a href="https://www.cs.tsinghua.edu.cn/csen/">清华大学 · 本科</a></h4><p>计算机科学与技术系</p></div></article>{% else %}<article class="role"><div><h4><a href="https://www.cs.tsinghua.edu.cn/csen/">Tsinghua University</a></h4><p>Bachelor’s and master’s degrees · Master’s advisor: <a href="https://nlp.csai.tsinghua.edu.cn/~ly/">Yang Liu</a></p></div></article>{% endif %}
         </div>
       </div>
     </div>
