@@ -114,3 +114,11 @@ summary{color:var(--accent);cursor:pointer;font-size:13px;font-weight:700}
 @media(max-width:450px){.role{grid-template-columns:minmax(0,1fr);gap:4px}.role .date{grid-row:1}.experience-label{margin-bottom:6px}}
 .notes-grid.notes-single{grid-template-columns:minmax(0,760px)}
 
+/* Wide research figures get the full card width, not a narrow sidebar. */
+.papers.papers-wide{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}
+.paper-card.paper-card-wide{display:flex;flex-direction:column;gap:0}
+.paper-card-wide .paper-figure{display:block;border-bottom:1px solid var(--line);background:#fff;cursor:zoom-in}
+.paper-card-wide .paper-figure:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.paper-card-wide .paper-figure img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:contain}
+.paper-card-wide .paper-body{flex:1;padding:14px 16px 16px}
+@media(max-width:900px){.papers.papers-wide{grid-template-columns:1fr}}
