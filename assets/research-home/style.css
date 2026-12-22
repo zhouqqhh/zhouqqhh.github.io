@@ -125,3 +125,16 @@ summary{color:var(--accent);cursor:pointer;font-size:13px;font-weight:700}
 .paper-card-wide .paper-authors{margin:5px 0 8px}
 @media(max-width:1000px){.papers.papers-wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.papers.papers-wide{grid-template-columns:1fr}}
+
+/* Keep long bylines readable without squeezing names into the default grid. */
+.paper-author-details{width:100%}
+.paper-author-details summary{list-style:none;cursor:pointer}
+.paper-author-details summary::-webkit-details-marker{display:none}
+.paper-author-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.paper-author-expand,.paper-author-collapse{margin-inline-start:.45em;color:var(--accent);font-weight:700;white-space:nowrap}
+.paper-author-expand::after{content:" ▾"}
+.paper-author-collapse::after{content:" ▴"}
+.paper-author-collapse{display:none}
+.paper-author-details[open] .paper-author-preview,.paper-author-details[open] .paper-author-expand{display:none}
+.paper-author-details[open] .paper-author-collapse{display:inline;margin-inline-start:0}
+.paper-author-details .paper-authors-full{overflow-wrap:anywhere;margin-top:0}
