@@ -113,3 +113,8 @@ summary{color:var(--accent);cursor:pointer;font-size:13px;font-weight:700}
 @media(max-width:740px){.experience-grid{grid-template-columns:minmax(0,1fr);gap:22px}}
 @media(max-width:450px){.role{grid-template-columns:minmax(0,1fr);gap:4px}.role .date{grid-row:1}.experience-label{margin-bottom:6px}}
 .notes-grid.notes-single{grid-template-columns:minmax(0,760px)}
+
+/* Publication cards without a thumbnail. */
+.paper-card.paper-card-text{grid-template-columns:minmax(0,1fr)}
+.paper-card-text .paper-body{padding-right:16px}
+.paper-summary{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 10px}
